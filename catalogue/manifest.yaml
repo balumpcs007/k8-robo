@@ -24,21 +24,22 @@ spec:
       containers:
       - name: catalogue
         image: balumpcs007/catalogue:v1
+        imagePullPolicy: Always
         ports:
         - name: liveness-port
           containerPort: 8080
-      readinessProbe:
-        httpGet:
-          path: /healthz
-          port: liveness-port
-        failureThreshold: 1
-        periodSeconds: 15
-      livenessProbe:
-        httpGet:
-          path: /healthz
-          port: liveness-port
-        failureThreshold: 1
-        periodSeconds: 15
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: liveness-port
+          failureThreshold: 1
+          periodSeconds: 15
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: liveness-port
+          failureThreshold: 1
+          periodSeconds: 15
 ---
 apiVersion: v1
 kind: Service
